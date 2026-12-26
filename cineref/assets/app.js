@@ -18,6 +18,7 @@ function endGroup(message = "", except = null) {
   activeGroup = null;
   if (!group) return;
   group.card.removeAttribute("aria-busy");
+  group.card.classList.remove("is-comparing");
   group.card.querySelector(".compare-play").disabled = false;
   group.videos.forEach(video => {
     if (video !== except) video.pause();
@@ -64,6 +65,7 @@ async function playTogether(card) {
   const group = { card, videos, running: false, savedMutes: new Map(videos.map(v => [v, v.muted])) };
   activeGroup = group;
   card.setAttribute("aria-busy", "true");
+  card.classList.add("is-comparing");
   card.querySelector(".compare-play").disabled = true;
   groupText(card, "Loading videos…");
   try {
@@ -134,6 +136,7 @@ cards.forEach(card => {
       player.pause();
       if (player.readyState >= 1) player.currentTime = 0;
     });
+    for (const video of videosIn(card)) video.controls = false;
     groupText(card, "");
     setStatus("Reset to the start.");
   });
@@ -184,3 +187,121 @@ for (const link of scenes) {
 window.addEventListener("hashchange", restoreScene);
 restoreScene();
 showcase.classList.add("enhanced");
+
+// Keep the comparison frames unobstructed until playback begins.
+function iconButton(className, name, label) {
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = className;
+  button.setAttribute("aria-label", label);
+  const ns = "http://www.w3.org/2000/svg";
+  const icon = document.createElementNS(ns, "svg");
+  icon.setAttribute("class", "icon");
+  icon.setAttribute("aria-hidden", "true");
+  const use = document.createElementNS(ns, "use");
+  use.setAttribute("href", "#" + name);
+  icon.append(use);
+  button.append(icon);
+  return button;
+}
+
+for (const video of document.querySelectorAll(".screen video")) {
+  const label = video.getAttribute("aria-label");
+  const play = iconButton("cover-play", "play", "Play " + label);
+  play.addEventListener("click", () => {
+    video.controls = true;
+    if (play.matches(":focus-visible")) video.focus();
+    video.play().catch(() => {
+      if (video.error) groupText(video.closest("article"), "Video unavailable. Try the download link.");
+    });
+  });
+  video.addEventListener("play", () => { video.controls = true; });
+  video.after(play);
+  video.controls = false;
+}
+
+// Each character is a quantized RMS level from one interval of the matching WAV.
+// A native range input handles seeking by touch, pointer and keyboard.
+function attachWaveform(audio) {
+  const player = document.createElement("div");
+  player.className = "voice-player";
+  const label = audio.getAttribute("aria-label");
+  const toggle = iconButton("voice-toggle", "play", "Play " + label);
+  const track = document.createElement("div");
+  track.className = "waveform";
+  const bars = Array.from(audio.dataset.peaks, digit => {
+    const bar = document.createElement("i");
+    bar.style.height = (parseInt(digit, 16) * 5 + 2) + "%";
+    track.append(bar);
+    return bar;
+  });
+  const seek = document.createElement("input");
+  seek.type = "range";
+  seek.min = 0;
+  seek.value = 0;
+  seek.step = 0.05;
+  seek.setAttribute("aria-label", "Seek " + label);
+  track.append(seek);
+  function progress() {
+    seek.disabled = !Number.isFinite(audio.duration) || audio.duration <= 0;
+    if (seek.disabled) return;
+    seek.max = audio.duration;
+    seek.value = audio.currentTime;
+    const played = audio.currentTime / audio.duration;
+    bars.forEach((bar, index) => bar.classList.toggle("played", index < bars.length * played));
+    seek.setAttribute("aria-valuetext", audio.currentTime.toFixed(1) + " seconds");
+  }
+  function updateButton() {
+    toggle.classList.toggle("is-playing", !audio.paused);
+    toggle.setAttribute("aria-label", (audio.paused ? "Play " : "Pause ") + label);
+    toggle.querySelector("use").setAttribute("href", audio.paused ? "#play" : "#pause");
+  }
+  seek.addEventListener("input", () => {
+    audio.currentTime = Number(seek.value);
+    progress();
+  });
+  toggle.addEventListener("click", () => {
+    if (!audio.paused) audio.pause();
+    else audio.play().catch(error => {
+      if (error.name !== "AbortError") groupText(audio.closest("article"), "Audio unavailable. Try the WAV download.");
+    });
+  });
+  audio.addEventListener("play", updateButton);
+  audio.addEventListener("pause", updateButton);
+  audio.addEventListener("loadedmetadata", progress);
+  audio.addEventListener("timeupdate", progress);
+  progress();
+  player.append(toggle, track);
+  audio.after(player);
+  audio.hidden = true;
+}
+document.querySelectorAll("audio[data-peaks]").forEach(attachWaveform);
+
+// The hero points directly to the featured sample as a fallback for older browsers.
+const watch = document.querySelector(".watch");
+const demo = document.getElementById("demo");
+if (typeof demo.showModal === "function") {
+  watch.addEventListener("click", event => {
+    if (event.button || event.ctrlKey || event.shiftKey || event.metaKey || event.altKey) return;
+    event.preventDefault();
+    pauseAll();
+    const clip = document.createElement("video");
+    clip.src = watch.href;
+    clip.controls = true;
+    clip.playsInline = true;
+    clip.setAttribute("aria-label", demo.getAttribute("aria-label"));
+    demo.append(clip);
+    demo.showModal();
+    clip.play().catch(() => { /* Native controls remain available. */ });
+  });
+  demo.addEventListener("close", () => {
+    const clip = demo.querySelector("video");
+    if (clip) {
+      clip.pause();
+      clip.remove();
+    }
+  });
+  demo.addEventListener("click", event => {
+    if (event.target === demo) demo.close();
+  });
+}

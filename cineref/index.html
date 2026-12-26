@@ -6,10 +6,12 @@
   <meta name="description" content="CineRef: Cinematic Reference-Guided Audio-Video Generation. Qualitative video comparisons of CineRef, LTX-Ingredients, and DreamID-Omni with paired reference images and voices.">
   <meta name="author" content="Qihang Zhou, Chuming Lin, Bin-Bin Gao, Feifan Xu, Xu Chen, Junwei Zhu, Chengjie Wang">
   <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#13120f">
   <title>CineRef — Cinematic Reference-Guided Audio-Video Generation</title>
-  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="assets/style.css?v=12">
-  <script src="assets/app.js?v=4" defer></script>
+  <link rel="icon" href="assets/favicon.svg?v=2" type="image/svg+xml">
+  <link rel="preload" as="image" href="assets/images/fireside.webp">
+  <link rel="stylesheet" href="assets/style.css?v=13">
+  <script src="assets/app.js?v=5" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -22,7 +24,10 @@
   </svg>
   <header class="site-header">
     <div class="container nav-wrap">
-      <a class="wordmark" href="#" aria-label="CineRef home"><img src="assets/favicon.svg" alt="" width="30" height="30">CineRef<span>.</span></a>
+      <a class="wordmark" href="#" aria-label="CineRef home">
+        <span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+        <span>Cine<em>Ref</em></span>
+      </a>
       <nav aria-label="Main navigation">
         <a href="#showcase">Showcase</a>
         <a href="#overview">Overview</a>
@@ -31,29 +36,37 @@
     </div>
   </header>
   <main id="main">
-    <section class="hero container" aria-labelledby="title">
-      <h1 id="title">
-        <span class="project-name">CineRef</span>
-        <span class="project-title">Cinematic Reference-Guided Audio-Video Generation</span>
-      </h1>
-      <div class="author-block" aria-label="Authors and affiliation">
-        <div class="authors">
-          <span>Qihang Zhou</span>
-          <span>Chuming Lin</span>
-          <span>Bin-Bin Gao</span>
-          <span>Feifan Xu</span>
-          <span>Xu Chen</span>
-          <span>Junwei Zhu</span>
-          <span>Chengjie Wang</span>
+    <section class="hero" aria-labelledby="title">
+      <img class="still" src="assets/images/fireside.webp" alt="" fetchpriority="high" width="1344" height="768">
+      <div class="container">
+        <h1 id="title">
+          <span class="project-name">Cine<em>Ref</em></span>
+          <span class="project-title">Cinematic Reference-Guided<br> Audio-Video Generation</span>
+        </h1>
+        <div class="author-block" aria-label="Authors and affiliation">
+          <div class="authors">
+            <span>Qihang Zhou</span>
+            <span>Chuming Lin</span>
+            <span>Bin-Bin Gao</span>
+            <span>Feifan Xu</span>
+            <span>Xu Chen</span>
+            <span>Junwei Zhu</span>
+            <span>Chengjie Wang</span>
+          </div>
+          <p class="affiliation">Tencent</p>
         </div>
-        <p class="affiliation">Tencent</p>
-      </div>
-      <div class="hero-actions">
-        <button class="button pending" type="button" data-paper-url="" disabled aria-label="Paper link to be added" title="Paper link to be added"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M6 3h8l4 4v14H6zM14 3v5h4M9 12h6M9 16h6"/></svg>Paper <span>Soon</span></button>
-        <a class="button code-link" href="https://github.com/zqhang/CineRef" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.5 9.5 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.69-4.57 4.94.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2z"/></svg>Code</a>
-        <button class="button pending" type="button" data-hf-url="" disabled aria-label="Hugging Face link to be added" title="Hugging Face link to be added"><span aria-hidden="true">🤗</span> Hugging Face <span>Soon</span></button>
+        <div class="hero-actions">
+          <a class="button watch" href="assets/videos/39.mp4?v=2"><svg class="icon" aria-hidden="true"><use href="#play"/></svg>Watch demo</a>
+          <a class="button code-link" href="https://github.com/zqhang/CineRef" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.5 9.5 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.69-4.57 4.94.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2z"/></svg>Code</a>
+        </div>
       </div>
     </section>
+    <dialog id="demo" aria-label="CineRef demo, Fireside">
+      <form method="dialog">
+        <span>CineRef · Fireside</span>
+        <button aria-label="Close video" type="submit">×</button>
+      </form>
+    </dialog>
 
     <section id="showcase" aria-labelledby="showcase-title">
       <div class="container">
@@ -84,9 +97,9 @@
               <div class="shared-voice">
                 <div class="reference-heading">
                   <span>Reference 0</span>
-                  <a class="download" href="assets/audio/40_ref0.wav" download aria-label="Download example 40 reference 0 audio"><svg class="icon" aria-hidden="true"><use href="#download"/></svg>WAV</a>
+                  <a class="download" title="Download WAV" href="assets/audio/40_ref0.wav" download aria-label="Download example 40 reference 0 audio"><svg class="icon" aria-hidden="true"><use href="#download"/></svg></a>
                 </div>
-                <audio controls preload="metadata" aria-label="Example 40 reference 0 voice"><source src="assets/audio/40_ref0.wav" type="audio/wav"></audio>
+                <audio data-peaks="1a9757587286ac848fa466a4119dc7313a12ab411111197328c8759857554671" controls preload="metadata" aria-label="Example 40 reference 0 voice"><source src="assets/audio/40_ref0.wav" type="audio/wav"></audio>
               </div>
             </div>
             <div class="shared-reference">
@@ -94,44 +107,49 @@
               <div class="shared-voice">
                 <div class="reference-heading">
                   <span>Reference 1</span>
-                  <a class="download" href="assets/audio/40_ref1.wav" download aria-label="Download example 40 reference 1 audio"><svg class="icon" aria-hidden="true"><use href="#download"/></svg>WAV</a>
+                  <a class="download" title="Download WAV" href="assets/audio/40_ref1.wav" download aria-label="Download example 40 reference 1 audio"><svg class="icon" aria-hidden="true"><use href="#download"/></svg></a>
                 </div>
-                <audio controls preload="metadata" aria-label="Example 40 reference 1 voice"><source src="assets/audio/40_ref1.wav" type="audio/wav"></audio>
+                <audio data-peaks="ddc3effbdbfbfaabd9fde89e9ceeedddcdddaa9bdcbdcda78ce6e7fdcddbbdab" controls preload="metadata" aria-label="Example 40 reference 1 voice"><source src="assets/audio/40_ref1.wav" type="audio/wav"></audio>
               </div>
             </div>
             <div class="compare-toolbar">
               <div class="compare-actions">
                 <button type="button" class="compare-play" data-action="play" title="Play all three from the start" aria-label="Play all from start"><svg class="icon" aria-hidden="true"><use href="#play"/></svg>Play all</button>
-                <button type="button" class="compare-pause" data-action="pause"><svg class="icon" aria-hidden="true"><use href="#pause"/></svg>Pause</button>
-                <button type="button" class="compare-reset" data-action="reset"><svg class="icon" aria-hidden="true"><use href="#reset"/></svg>Reset</button>
+                <button type="button" class="compare-pause" data-action="pause" aria-label="Pause all"><svg class="icon" aria-hidden="true"><use href="#pause"/></svg>Pause all</button>
+                <button type="button" class="compare-reset" data-action="reset" title="Reset" aria-label="Reset"><svg class="icon" aria-hidden="true"><use href="#reset"/></svg></button>
               </div>
-              <label class="compare-options" for="sound-40">
-                <span><svg class="icon" aria-hidden="true"><use href="#sound"/></svg>Audio source</span>
-                <span class="sound-choice"><select id="sound-40" class="sound-select" aria-label="Sound during comparison"><option value="cineref">CineRef</option><option value="ltx-ingredients">LTX-Ingredients</option><option value="dreamid-omni">DreamID-Omni</option><option value="none">All muted</option></select></span>
+              <label class="compare-options" title="Audio source for group playback" for="sound-40">
+                <span class="sound-choice"><svg class="icon" aria-hidden="true"><use href="#sound"/></svg><select id="sound-40" class="sound-select" aria-label="Sound during comparison"><option value="cineref">CineRef</option><option value="ltx-ingredients">LTX-Ingredients</option><option value="dreamid-omni">DreamID-Omni</option><option value="none">All muted</option></select></span>
               </label>
             </div>
           </div>
           <div class="comparison-grid">
             <div class="output-column" data-output="ltx-ingredients">
+              <div class="screen">
+                <video controls playsinline preload="none" poster="assets/posters/ltx-ingredients/40.jpg" width="1344" height="768" data-method="ltx-ingredients" aria-label="Example 40 LTX-Ingredients generated video"><source src="assets/videos/ltx-ingredients/40.mp4?v=2" type="video/mp4">Video unavailable. <a href="assets/videos/ltx-ingredients/40.mp4?v=2">Open video</a>.</video>
+              </div>
               <div class="output-heading">
                 <h4>LTX-Ingredients</h4>
-                <a class="download" href="assets/videos/ltx-ingredients/40.mp4?v=2" download aria-label="Download example 40 LTX-Ingredients"><svg class="icon" aria-hidden="true"><use href="#download"/></svg>MP4</a>
+                <a class="download" title="Download MP4" href="assets/videos/ltx-ingredients/40.mp4?v=2" download aria-label="Download example 40 LTX-Ingredients"><svg class="icon" aria-hidden="true"><use href="#download"/></svg></a>
               </div>
-              <video controls playsinline preload="none" poster="assets/posters/ltx-ingredients/40.jpg" width="1344" height="768" data-method="ltx-ingredients" aria-label="Example 40 LTX-Ingredients generated video"><source src="assets/videos/ltx-ingredients/40.mp4?v=2" type="video/mp4">Video unavailable. <a href="assets/videos/ltx-ingredients/40.mp4?v=2">Open video</a>.</video>
             </div>
             <div class="output-column" data-output="dreamid-omni">
+              <div class="screen">
+                <video controls playsinline preload="none" poster="assets/posters/dreamid-omni/40.jpg" width="1344" height="768" data-method="dreamid-omni" aria-label="Example 40 DreamID-Omni generated video"><source src="assets/videos/dreamid-omni/40.mp4?v=2" type="video/mp4">Video unavailable. <a href="assets/videos/dreamid-omni/40.mp4?v=2">Open video</a>.</video>
+              </div>
               <div class="output-heading">
                 <h4>DreamID-Omni</h4>
-                <a class="download" href="assets/videos/dreamid-omni/40.mp4?v=2" download aria-label="Download example 40 DreamID-Omni"><svg class="icon" aria-hidden="true"><use href="#download"/></svg>MP4</a>
+                <a class="download" title="Download MP4" href="assets/videos/dreamid-omni/40.mp4?v=2" download aria-label="Download example 40 DreamID-Omni"><svg class="icon" aria-hidden="true"><use href="#download"/></svg></a>
               </div>
-              <video controls playsinline preload="none" poster="assets/posters/dreamid-omni/40.jpg" width="1344" height="768" data-method="dreamid-omni" aria-label="Example 40 DreamID-Omni generated video"><source src="assets/videos/dreamid-omni/40.mp4?v=2" type="video/mp4">Video unavailable. <a href="assets/videos/dreamid-omni/40.mp4?v=2">Open video</a>.</video>
             </div>
             <div class="output-column ours-output" data-output="cineref">
+              <div class="screen">
+                <video controls playsinline preload="none" poster="assets/posters/40.jpg" width="1344" height="768" data-method="cineref" aria-label="Example 40 CineRef generated video"><source src="assets/videos/40.mp4?v=2" type="video/mp4">Video unavailable. <a href="assets/videos/40.mp4?v=2">Open video</a>.</video>
+              </div>
               <div class="output-heading">
                 <h4>CineRef <span class="ours">Ours</span></h4>
-                <a class="download" href="assets/videos/40.mp4?v=2" download aria-label="Download example 40 CineRef"><svg class="icon" aria-hidden="true"><use href="#download"/></svg>MP4</a>
+                <a class="download" title="Download MP4" href="assets/videos/40.mp4?v=2" download aria-label="Download example 40 CineRef"><svg class="icon" aria-hidden="true"><use href="#download"/></svg></a>
               </div>
-              <video controls playsinline preload="none" poster="assets/posters/40.jpg" width="1344" height="768" data-method="cineref" aria-label="Example 40 CineRef generated video"><source src="assets/videos/40.mp4?v=2" type="video/mp4">Video unavailable. <a href="assets/videos/40.mp4?v=2">Open video</a>.</video>
             </div>
           </div>
           <p class="group-status" role="status"></p>
@@ -145,9 +163,9 @@
               <div class="shared-voice">
                 <div class="reference-heading">
                   <span>Reference 0</span>
-                  <a class="download" href="assets/audio/9_ref0.wav" download aria-label="Download example 9 reference 0 audio"><svg class="icon" aria-hidden="true"><use href="#download"/></svg>WAV</a>
+                  <a class="download" title="Download WAV" href="assets/audio/9_ref0.wav" download aria-label="Download example 9 reference 0 audio"><svg class="icon" aria-hidden="true"><use href="#download"/></svg></a>
                 </div>
-                <audio controls preload="none" aria-label="Example 9 reference 0 voice"><source src="assets/audio/9_ref0.wav" type="audio/wav"></audio>
+                <audio data-peaks="21114c9365473311111ca7dbbcf815a778311113876532111111111178111113" controls preload="none" aria-label="Example 9 reference 0 voice"><source src="assets/audio/9_ref0.wav" type="audio/wav"></audio>
               </div>
             </div>
             <div class="shared-reference">
@@ -155,44 +173,49 @@
               <div class="shared-voice">
                 <div class="reference-heading">
                   <span>Reference 1</span>
-                  <a class="download" href="assets/audio/9_ref1.wav" download aria-label="Download example 9 reference 1 audio"><svg class="icon" aria-hidden="true"><use href="#download"/></svg>WAV</a>
+                  <a class="download" title="Download WAV" href="assets/audio/9_ref1.wav" download aria-label="Download example 9 reference 1 audio"><svg class="icon" aria-hidden="true"><use href="#download"/></svg></a>
                 </div>
-                <audio controls preload="none" aria-label="Example 9 reference 1 voice"><source src="assets/audio/9_ref1.wav" type="audio/wav"></audio>
+                <audio data-peaks="11115b5bafdb25a4879541564637597a5b8165b8ba9865541ba9966737537a64" controls preload="none" aria-label="Example 9 reference 1 voice"><source src="assets/audio/9_ref1.wav" type="audio/wav"></audio>
               </div>
             </div>
             <div class="compare-toolbar">
               <div class="compare-actions">
                 <button type="button" class="compare-play" data-action="play" title="Play all three from the start" aria-label="Play all from start"><svg class="icon" aria-hidden="true"><use href="#play"/></svg>Play all</button>
-                <button type="button" class="compare-pause" data-action="pause"><svg class="icon" aria-hidden="true"><use href="#pause"/></svg>Pause</button>
-                <button type="button" class="compare-reset" data-action="reset"><svg class="icon" aria-hidden="true"><use href="#reset"/></svg>Reset</button>
+                <button type="button" class="compare-pause" data-action="pause" aria-label="Pause all"><svg class="icon" aria-hidden="true"><use href="#pause"/></svg>Pause all</button>
+                <button type="button" class="compare-reset" data-action="reset" title="Reset" aria-label="Reset"><svg class="icon" aria-hidden="true"><use href="#reset"/></svg></button>
               </div>
-              <label class="compare-options" for="sound-9">
-                <span><svg class="icon" aria-hidden="true"><use href="#sound"/></svg>Audio source</span>
-                <span class="sound-choice"><select id="sound-9" class="sound-select" aria-label="Sound during comparison"><option value="cineref">CineRef</option><option value="ltx-ingredients">LTX-Ingredients</option><option value="dreamid-omni">DreamID-Omni</option><option value="none">All muted</option></select></span>
+              <label class="compare-options" title="Audio source for group playback" for="sound-9">
+                <span class="sound-choice"><svg class="icon" aria-hidden="true"><use href="#sound"/></svg><select id="sound-9" class="sound-select" aria-label="Sound during comparison"><option value="cineref">CineRef</option><option value="ltx-ingredients">LTX-Ingredients</option><option value="dreamid-omni">DreamID-Omni</option><option value="none">All muted</option></select></span>
               </label>
             </div>
           </div>
           <div class="comparison-grid">
             <div class="output-column" data-output="ltx-ingredients">
+              <div class="screen">
+                <video controls playsinline preload="none" poster="assets/posters/ltx-ingredients/9.jpg" width="1344" height="768" data-method="ltx-ingredients" aria-label="Example 9 LTX-Ingredients generated video"><source src="assets/videos/ltx-ingredients/9.mp4?v=2" type="video/mp4">Video unavailable. <a href="assets/videos/ltx-ingredients/9.mp4?v=2">Open video</a>.</video>
+              </div>
               <div class="output-heading">
                 <h4>LTX-Ingredients</h4>
-                <a class="download" href="assets/videos/ltx-ingredients/9.mp4?v=2" download aria-label="Download example 9 LTX-Ingredients"><svg class="icon" aria-hidden="true"><use href="#download"/></svg>MP4</a>
+                <a class="download" title="Download MP4" href="assets/videos/ltx-ingredients/9.mp4?v=2" download aria-label="Download example 9 LTX-Ingredients"><svg class="icon" aria-hidden="true"><use href="#download"/></svg></a>
               </div>
-              <video controls playsinline preload="none" poster="assets/posters/ltx-ingredients/9.jpg" width="1344" height="768" data-method="ltx-ingredients" aria-label="Example 9 LTX-Ingredients generated video"><source src="assets/videos/ltx-ingredients/9.mp4?v=2" type="video/mp4">Video unavailable. <a href="assets/videos/ltx-ingredients/9.mp4?v=2">Open video</a>.</video>
             </div>
             <div class="output-column" data-output="dreamid-omni">
+              <div class="screen">
+                <video controls playsinline preload="none" poster="assets/posters/dreamid-omni/9.jpg" width="1344" height="768" data-method="dreamid-omni" aria-label="Example 9 DreamID-Omni generated video"><source src="assets/videos/dreamid-omni/9.mp4?v=2" type="video/mp4">Video unavailable. <a href="assets/videos/dreamid-omni/9.mp4?v=2">Open video</a>.</video>
+              </div>
               <div class="output-heading">
                 <h4>DreamID-Omni</h4>
-                <a class="download" href="assets/videos/dreamid-omni/9.mp4?v=2" download aria-label="Download example 9 DreamID-Omni"><svg class="icon" aria-hidden="true"><use href="#download"/></svg>MP4</a>
+                <a class="download" title="Download MP4" href="assets/videos/dreamid-omni/9.mp4?v=2" download aria-label="Download example 9 DreamID-Omni"><svg class="icon" aria-hidden="true"><use href="#download"/></svg></a>
               </div>
-              <video controls playsinline preload="none" poster="assets/posters/dreamid-omni/9.jpg" width="1344" height="768" data-method="dreamid-omni" aria-label="Example 9 DreamID-Omni generated video"><source src="assets/videos/dreamid-omni/9.mp4?v=2" type="video/mp4">Video unavailable. <a href="assets/videos/dreamid-omni/9.mp4?v=2">Open video</a>.</video>
             </div>
             <div class="output-column ours-output" data-output="cineref">
+              <div class="screen">
+                <video controls playsinline preload="none" poster="assets/posters/9.jpg" width="1344" height="768" data-method="cineref" aria-label="Example 9 CineRef generated video"><source src="assets/videos/9.mp4?v=2" type="video/mp4">Video unavailable. <a href="assets/videos/9.mp4?v=2">Open video</a>.</video>
+              </div>
               <div class="output-heading">
                 <h4>CineRef <span class="ours">Ours</span></h4>
-                <a class="download" href="assets/videos/9.mp4?v=2" download aria-label="Download example 9 CineRef"><svg class="icon" aria-hidden="true"><use href="#download"/></svg>MP4</a>
+                <a class="download" title="Download MP4" href="assets/videos/9.mp4?v=2" download aria-label="Download example 9 CineRef"><svg class="icon" aria-hidden="true"><use href="#download"/></svg></a>
               </div>
-              <video controls playsinline preload="none" poster="assets/posters/9.jpg" width="1344" height="768" data-method="cineref" aria-label="Example 9 CineRef generated video"><source src="assets/videos/9.mp4?v=2" type="video/mp4">Video unavailable. <a href="assets/videos/9.mp4?v=2">Open video</a>.</video>
             </div>
           </div>
           <p class="group-status" role="status"></p>
@@ -206,9 +229,9 @@
               <div class="shared-voice">
                 <div class="reference-heading">
                   <span>Reference 0</span>
-                  <a class="download" href="assets/audio/36_ref0.wav" download aria-label="Download example 36 reference 0 audio"><svg class="icon" aria-hidden="true"><use href="#download"/></svg>WAV</a>
+                  <a class="download" title="Download WAV" href="assets/audio/36_ref0.wav" download aria-label="Download example 36 reference 0 audio"><svg class="icon" aria-hidden="true"><use href="#download"/></svg></a>
                 </div>
-                <audio controls preload="none" aria-label="Example 36 reference 0 voice"><source src="assets/audio/36_ref0.wav" type="audio/wav"></audio>
+                <audio data-peaks="c5111111dcc3d9a6ec61111111114c79b691ad7ca4dadbb4aa8fc59c45ac9caa" controls preload="none" aria-label="Example 36 reference 0 voice"><source src="assets/audio/36_ref0.wav" type="audio/wav"></audio>
               </div>
             </div>
             <div class="shared-reference">
@@ -216,44 +239,49 @@
               <div class="shared-voice">
                 <div class="reference-heading">
                   <span>Reference 1</span>
-                  <a class="download" href="assets/audio/36_ref1.wav" download aria-label="Download example 36 reference 1 audio"><svg class="icon" aria-hidden="true"><use href="#download"/></svg>WAV</a>
+                  <a class="download" title="Download WAV" href="assets/audio/36_ref1.wav" download aria-label="Download example 36 reference 1 audio"><svg class="icon" aria-hidden="true"><use href="#download"/></svg></a>
                 </div>
-                <audio controls preload="none" aria-label="Example 36 reference 1 voice"><source src="assets/audio/36_ref1.wav" type="audio/wav"></audio>
+                <audio data-peaks="111111155985965e7b97abb98798881cc111111ddcab5cbc411111ad6f6faa31" controls preload="none" aria-label="Example 36 reference 1 voice"><source src="assets/audio/36_ref1.wav" type="audio/wav"></audio>
               </div>
             </div>
             <div class="compare-toolbar">
               <div class="compare-actions">
                 <button type="button" class="compare-play" data-action="play" title="Play all three from the start" aria-label="Play all from start"><svg class="icon" aria-hidden="true"><use href="#play"/></svg>Play all</button>
-                <button type="button" class="compare-pause" data-action="pause"><svg class="icon" aria-hidden="true"><use href="#pause"/></svg>Pause</button>
-                <button type="button" class="compare-reset" data-action="reset"><svg class="icon" aria-hidden="true"><use href="#reset"/></svg>Reset</button>
+                <button type="button" class="compare-pause" data-action="pause" aria-label="Pause all"><svg class="icon" aria-hidden="true"><use href="#pause"/></svg>Pause all</button>
+                <button type="button" class="compare-reset" data-action="reset" title="Reset" aria-label="Reset"><svg class="icon" aria-hidden="true"><use href="#reset"/></svg></button>
               </div>
-              <label class="compare-options" for="sound-36">
-                <span><svg class="icon" aria-hidden="true"><use href="#sound"/></svg>Audio source</span>
-                <span class="sound-choice"><select id="sound-36" class="sound-select" aria-label="Sound during comparison"><option value="cineref">CineRef</option><option value="ltx-ingredients">LTX-Ingredients</option><option value="dreamid-omni">DreamID-Omni</option><option value="none">All muted</option></select></span>
+              <label class="compare-options" title="Audio source for group playback" for="sound-36">
+                <span class="sound-choice"><svg class="icon" aria-hidden="true"><use href="#sound"/></svg><select id="sound-36" class="sound-select" aria-label="Sound during comparison"><option value="cineref">CineRef</option><option value="ltx-ingredients">LTX-Ingredients</option><option value="dreamid-omni">DreamID-Omni</option><option value="none">All muted</option></select></span>
               </label>
             </div>
           </div>
           <div class="comparison-grid">
             <div class="output-column" data-output="ltx-ingredients">
+              <div class="screen">
+                <video controls playsinline preload="none" poster="assets/posters/ltx-ingredients/36.jpg" width="1344" height="768" data-method="ltx-ingredients" aria-label="Example 36 LTX-Ingredients generated video"><source src="assets/videos/ltx-ingredients/36.mp4?v=2" type="video/mp4">Video unavailable. <a href="assets/videos/ltx-ingredients/36.mp4?v=2">Open video</a>.</video>
+              </div>
               <div class="output-heading">
                 <h4>LTX-Ingredients</h4>
-                <a class="download" href="assets/videos/ltx-ingredients/36.mp4?v=2" download aria-label="Download example 36 LTX-Ingredients"><svg class="icon" aria-hidden="true"><use href="#download"/></svg>MP4</a>
+                <a class="download" title="Download MP4" href="assets/videos/ltx-ingredients/36.mp4?v=2" download aria-label="Download example 36 LTX-Ingredients"><svg class="icon" aria-hidden="true"><use href="#download"/></svg></a>
               </div>
-              <video controls playsinline preload="none" poster="assets/posters/ltx-ingredients/36.jpg" width="1344" height="768" data-method="ltx-ingredients" aria-label="Example 36 LTX-Ingredients generated video"><source src="assets/videos/ltx-ingredients/36.mp4?v=2" type="video/mp4">Video unavailable. <a href="assets/videos/ltx-ingredients/36.mp4?v=2">Open video</a>.</video>
             </div>
             <div class="output-column" data-output="dreamid-omni">
+              <div class="screen">
+                <video controls playsinline preload="none" poster="assets/posters/dreamid-omni/36.jpg" width="1344" height="768" data-method="dreamid-omni" aria-label="Example 36 DreamID-Omni generated video"><source src="assets/videos/dreamid-omni/36.mp4?v=2" type="video/mp4">Video unavailable. <a href="assets/videos/dreamid-omni/36.mp4?v=2">Open video</a>.</video>
+              </div>
               <div class="output-heading">
                 <h4>DreamID-Omni</h4>
-                <a class="download" href="assets/videos/dreamid-omni/36.mp4?v=2" download aria-label="Download example 36 DreamID-Omni"><svg class="icon" aria-hidden="true"><use href="#download"/></svg>MP4</a>
+                <a class="download" title="Download MP4" href="assets/videos/dreamid-omni/36.mp4?v=2" download aria-label="Download example 36 DreamID-Omni"><svg class="icon" aria-hidden="true"><use href="#download"/></svg></a>
               </div>
-              <video controls playsinline preload="none" poster="assets/posters/dreamid-omni/36.jpg" width="1344" height="768" data-method="dreamid-omni" aria-label="Example 36 DreamID-Omni generated video"><source src="assets/videos/dreamid-omni/36.mp4?v=2" type="video/mp4">Video unavailable. <a href="assets/videos/dreamid-omni/36.mp4?v=2">Open video</a>.</video>
             </div>
             <div class="output-column ours-output" data-output="cineref">
+              <div class="screen">
+                <video controls playsinline preload="none" poster="assets/posters/36.jpg" width="1344" height="768" data-method="cineref" aria-label="Example 36 CineRef generated video"><source src="assets/videos/36.mp4?v=2" type="video/mp4">Video unavailable. <a href="assets/videos/36.mp4?v=2">Open video</a>.</video>
+              </div>
               <div class="output-heading">
                 <h4>CineRef <span class="ours">Ours</span></h4>
-                <a class="download" href="assets/videos/36.mp4?v=2" download aria-label="Download example 36 CineRef"><svg class="icon" aria-hidden="true"><use href="#download"/></svg>MP4</a>
+                <a class="download" title="Download MP4" href="assets/videos/36.mp4?v=2" download aria-label="Download example 36 CineRef"><svg class="icon" aria-hidden="true"><use href="#download"/></svg></a>
               </div>
-              <video controls playsinline preload="none" poster="assets/posters/36.jpg" width="1344" height="768" data-method="cineref" aria-label="Example 36 CineRef generated video"><source src="assets/videos/36.mp4?v=2" type="video/mp4">Video unavailable. <a href="assets/videos/36.mp4?v=2">Open video</a>.</video>
             </div>
           </div>
           <p class="group-status" role="status"></p>
@@ -267,9 +295,9 @@
               <div class="shared-voice">
                 <div class="reference-heading">
                   <span>Reference 0</span>
-                  <a class="download" href="assets/audio/39_ref0.wav" download aria-label="Download example 39 reference 0 audio"><svg class="icon" aria-hidden="true"><use href="#download"/></svg>WAV</a>
+                  <a class="download" title="Download WAV" href="assets/audio/39_ref0.wav" download aria-label="Download example 39 reference 0 audio"><svg class="icon" aria-hidden="true"><use href="#download"/></svg></a>
                 </div>
-                <audio controls preload="none" aria-label="Example 39 reference 0 voice"><source src="assets/audio/39_ref0.wav" type="audio/wav"></audio>
+                <audio data-peaks="27636456765111111768a632e4ef9733b81111c362776111ab532a76fadadaa2" controls preload="none" aria-label="Example 39 reference 0 voice"><source src="assets/audio/39_ref0.wav" type="audio/wav"></audio>
               </div>
             </div>
             <div class="shared-reference">
@@ -277,44 +305,49 @@
               <div class="shared-voice">
                 <div class="reference-heading">
                   <span>Reference 1</span>
-                  <a class="download" href="assets/audio/39_ref1.wav" download aria-label="Download example 39 reference 1 audio"><svg class="icon" aria-hidden="true"><use href="#download"/></svg>WAV</a>
+                  <a class="download" title="Download WAV" href="assets/audio/39_ref1.wav" download aria-label="Download example 39 reference 1 audio"><svg class="icon" aria-hidden="true"><use href="#download"/></svg></a>
                 </div>
-                <audio controls preload="none" aria-label="Example 39 reference 1 voice"><source src="assets/audio/39_ref1.wav" type="audio/wav"></audio>
+                <audio data-peaks="9666ddf3aab8e7efcb11acaa85ca23124fc7e8cdcaac839c9dbb6121abc974ce" controls preload="none" aria-label="Example 39 reference 1 voice"><source src="assets/audio/39_ref1.wav" type="audio/wav"></audio>
               </div>
             </div>
             <div class="compare-toolbar">
               <div class="compare-actions">
                 <button type="button" class="compare-play" data-action="play" title="Play all three from the start" aria-label="Play all from start"><svg class="icon" aria-hidden="true"><use href="#play"/></svg>Play all</button>
-                <button type="button" class="compare-pause" data-action="pause"><svg class="icon" aria-hidden="true"><use href="#pause"/></svg>Pause</button>
-                <button type="button" class="compare-reset" data-action="reset"><svg class="icon" aria-hidden="true"><use href="#reset"/></svg>Reset</button>
+                <button type="button" class="compare-pause" data-action="pause" aria-label="Pause all"><svg class="icon" aria-hidden="true"><use href="#pause"/></svg>Pause all</button>
+                <button type="button" class="compare-reset" data-action="reset" title="Reset" aria-label="Reset"><svg class="icon" aria-hidden="true"><use href="#reset"/></svg></button>
               </div>
-              <label class="compare-options" for="sound-39">
-                <span><svg class="icon" aria-hidden="true"><use href="#sound"/></svg>Audio source</span>
-                <span class="sound-choice"><select id="sound-39" class="sound-select" aria-label="Sound during comparison"><option value="cineref">CineRef</option><option value="ltx-ingredients">LTX-Ingredients</option><option value="dreamid-omni">DreamID-Omni</option><option value="none">All muted</option></select></span>
+              <label class="compare-options" title="Audio source for group playback" for="sound-39">
+                <span class="sound-choice"><svg class="icon" aria-hidden="true"><use href="#sound"/></svg><select id="sound-39" class="sound-select" aria-label="Sound during comparison"><option value="cineref">CineRef</option><option value="ltx-ingredients">LTX-Ingredients</option><option value="dreamid-omni">DreamID-Omni</option><option value="none">All muted</option></select></span>
               </label>
             </div>
           </div>
           <div class="comparison-grid">
             <div class="output-column" data-output="ltx-ingredients">
+              <div class="screen">
+                <video controls playsinline preload="none" poster="assets/posters/ltx-ingredients/39.jpg" width="1344" height="768" data-method="ltx-ingredients" aria-label="Example 39 LTX-Ingredients generated video"><source src="assets/videos/ltx-ingredients/39.mp4?v=2" type="video/mp4">Video unavailable. <a href="assets/videos/ltx-ingredients/39.mp4?v=2">Open video</a>.</video>
+              </div>
               <div class="output-heading">
                 <h4>LTX-Ingredients</h4>
-                <a class="download" href="assets/videos/ltx-ingredients/39.mp4?v=2" download aria-label="Download example 39 LTX-Ingredients"><svg class="icon" aria-hidden="true"><use href="#download"/></svg>MP4</a>
+                <a class="download" title="Download MP4" href="assets/videos/ltx-ingredients/39.mp4?v=2" download aria-label="Download example 39 LTX-Ingredients"><svg class="icon" aria-hidden="true"><use href="#download"/></svg></a>
               </div>
-              <video controls playsinline preload="none" poster="assets/posters/ltx-ingredients/39.jpg" width="1344" height="768" data-method="ltx-ingredients" aria-label="Example 39 LTX-Ingredients generated video"><source src="assets/videos/ltx-ingredients/39.mp4?v=2" type="video/mp4">Video unavailable. <a href="assets/videos/ltx-ingredients/39.mp4?v=2">Open video</a>.</video>
             </div>
             <div class="output-column" data-output="dreamid-omni">
+              <div class="screen">
+                <video controls playsinline preload="none" poster="assets/posters/dreamid-omni/39.jpg" width="1344" height="768" data-method="dreamid-omni" aria-label="Example 39 DreamID-Omni generated video"><source src="assets/videos/dreamid-omni/39.mp4?v=2" type="video/mp4">Video unavailable. <a href="assets/videos/dreamid-omni/39.mp4?v=2">Open video</a>.</video>
+              </div>
               <div class="output-heading">
                 <h4>DreamID-Omni</h4>
-                <a class="download" href="assets/videos/dreamid-omni/39.mp4?v=2" download aria-label="Download example 39 DreamID-Omni"><svg class="icon" aria-hidden="true"><use href="#download"/></svg>MP4</a>
+                <a class="download" title="Download MP4" href="assets/videos/dreamid-omni/39.mp4?v=2" download aria-label="Download example 39 DreamID-Omni"><svg class="icon" aria-hidden="true"><use href="#download"/></svg></a>
               </div>
-              <video controls playsinline preload="none" poster="assets/posters/dreamid-omni/39.jpg" width="1344" height="768" data-method="dreamid-omni" aria-label="Example 39 DreamID-Omni generated video"><source src="assets/videos/dreamid-omni/39.mp4?v=2" type="video/mp4">Video unavailable. <a href="assets/videos/dreamid-omni/39.mp4?v=2">Open video</a>.</video>
             </div>
             <div class="output-column ours-output" data-output="cineref">
+              <div class="screen">
+                <video controls playsinline preload="none" poster="assets/posters/39.jpg" width="1344" height="768" data-method="cineref" aria-label="Example 39 CineRef generated video"><source src="assets/videos/39.mp4?v=2" type="video/mp4">Video unavailable. <a href="assets/videos/39.mp4?v=2">Open video</a>.</video>
+              </div>
               <div class="output-heading">
                 <h4>CineRef <span class="ours">Ours</span></h4>
-                <a class="download" href="assets/videos/39.mp4?v=2" download aria-label="Download example 39 CineRef"><svg class="icon" aria-hidden="true"><use href="#download"/></svg>MP4</a>
+                <a class="download" title="Download MP4" href="assets/videos/39.mp4?v=2" download aria-label="Download example 39 CineRef"><svg class="icon" aria-hidden="true"><use href="#download"/></svg></a>
               </div>
-              <video controls playsinline preload="none" poster="assets/posters/39.jpg" width="1344" height="768" data-method="cineref" aria-label="Example 39 CineRef generated video"><source src="assets/videos/39.mp4?v=2" type="video/mp4">Video unavailable. <a href="assets/videos/39.mp4?v=2">Open video</a>.</video>
             </div>
           </div>
           <p class="group-status" role="status"></p>
@@ -341,22 +374,27 @@
 
     <section id="dataset" class="container dataset-section" aria-labelledby="dataset-title">
       <h2 id="dataset-title">CineSet</h2>
-      <p>Paired single-shot and multi-shot videos with varied camera motion.</p>
-      <div class="dataset-grid">
-        <div><strong>60 / 40</strong><span>Single-subject / multi-subject cases</span></div>
-        <div><strong>10 s / 15 s</strong><span>Single-shot / three-shot variants</span></div>
+      <div class="dataset-info">
+        <p>Paired single-shot and multi-shot videos with varied camera motion.</p>
+        <div class="dataset-grid">
+          <div><strong>60 / 40</strong><span>Single-subject / multi-subject cases</span></div>
+          <div><strong>10 s / 15 s</strong><span>Single-shot / three-shot variants</span></div>
+        </div>
+        <details class="pipeline-details">
+          <summary>Dataset construction pipeline</summary>
+          <figure>
+            <a href="assets/images/data-pipeline.png" target="_blank" rel="noopener"><img src="assets/images/data-pipeline.png" width="1584" height="928" loading="lazy" alt="Dataset construction diagram from manuscript Figure 7."></a>
+          </figure>
+        </details>
       </div>
-      <details class="pipeline-details">
-        <summary>Dataset construction pipeline</summary>
-        <figure>
-          <a href="assets/images/data-pipeline.png" target="_blank" rel="noopener"><img src="assets/images/data-pipeline.png" width="1584" height="928" loading="lazy" alt="Dataset construction diagram from manuscript Figure 7."></a>
-        </figure>
-      </details>
     </section>
   </main>
-  <footer class="container">
-    <span>CineRef · Tencent</span>
-    <a href="#">Back to top</a>
+  <footer>
+    <div class="container">
+      <span>CineRef · Tencent</span>
+      <span>Paper and Hugging Face models coming soon.</span>
+      <a href="#">Back to top</a>
+    </div>
   </footer>
 </body>
 </html>
