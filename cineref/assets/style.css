@@ -53,7 +53,7 @@ img { display: block; max-width: 100%; height: auto; }
 .skip-link { position: fixed; top: -6rem; left: 1rem; z-index: 40; background: white; padding: .5rem 1rem; }
 .skip-link:focus { top: .5rem; }
 
-/* Wide film still with the title set in its shadow. */
+/* The camera image is decorative, independent of the playable demo. */
 .site-header { position: absolute; inset: 0 0 auto; z-index: 2; color: var(--light); }
 .nav-wrap, .nav-wrap nav, .wordmark, .mark { display: flex; align-items: center; }
 .nav-wrap {
@@ -84,11 +84,11 @@ img { display: block; max-width: 100%; height: auto; }
 .still {
   position: absolute;
   z-index: -2;
-  inset: 2.5rem 0 0 auto;
+  inset: 0 0 0 auto;
   width: 67%;
-  height: calc(100% - 2.5rem);
+  height: 100%;
   object-fit: cover;
-  object-position: 50% 0%;
+  object-position: 54% 50%;
 }
 .hero::before {
   content: "";
@@ -96,7 +96,7 @@ img { display: block; max-width: 100%; height: auto; }
   z-index: -1;
   inset: 0;
   background:
-    linear-gradient(180deg, var(--night) 2.5rem, #11110f99 4.5rem, transparent 28%, transparent 60%, #100f0b66),
+    linear-gradient(180deg, #0d0c0bda, #100f0d59 var(--nav), transparent 34%, transparent 75%, #0f0e0c40),
     linear-gradient(90deg, var(--night) 33.1%, #11110fe8 37%, #11110fa8 43%, #11110f22 56%, transparent 68%);
 }
 .hero h1 { font-weight: 400; }
@@ -315,13 +315,13 @@ footer span:nth-child(2) { color: #c8c4bc; }
   .still { width: calc(50% + 19rem); }
   .hero::before {
     background:
-      linear-gradient(180deg, var(--night) 2.5rem, transparent 25%, transparent 65%, #100f0b66),
+      linear-gradient(180deg, #0d0c0bda, transparent 30%, transparent 75%, #100f0b40),
       linear-gradient(90deg, var(--night) calc(50% - 18.9rem), #11110fcc calc(50% - 9rem), transparent calc(50% + 10rem));
   }
 }
 @media (max-width: 73rem) {
   .hero { min-height: 0; padding-block: calc(var(--nav) + 2.2rem) 3rem; }
-  .still { width: 69%; object-position: 46% 0%; }
+  .still { width: 69%; }
   .author-block { font-size: .95rem; }
   .authors { max-width: min(26em,44vw); }
   .compare-toolbar { gap: .45rem; }
@@ -335,8 +335,8 @@ footer span:nth-child(2) { color: #c8c4bc; }
   :root { --nav: 4rem; --gutter: 4vw; }
   .hero::before {
     background:
-      linear-gradient(180deg, var(--night) 2.5rem, transparent 29%, transparent 55%, #100f0b66),
-      linear-gradient(90deg, var(--night) 31.1%, #11110fdf 38%, #11110f66 51%, transparent 65%);
+      linear-gradient(180deg, #0d0c0bda, transparent 32%, transparent 70%, #100f0b40),
+      linear-gradient(90deg, var(--night) 31.1%, #11110fe6 39%, #11110f99 51%, transparent 65%);
   }
   .input-strip { grid-template-columns: 1fr 1fr; padding: 1.1rem 0 1.3rem; gap: 1.1rem 2rem; }
   .compare-toolbar { grid-column: 1 / -1; justify-content: center; gap: 1rem; }
@@ -367,10 +367,10 @@ footer span:nth-child(2) { color: #c8c4bc; }
   .mark i { width: 2px; }
   .mark i:nth-child(3) { height: 24px; }
   .hero { padding: clamp(12.7rem, 51vw, 21rem) 0 2.15rem; }
-  .still { top: 2.1rem; width: 100%; height: calc(clamp(17.25rem, 68vw, 28rem) - 2.1rem); object-position: 50% 0; }
+  .still { width: 100%; height: clamp(17.25rem, 68vw, 28rem); object-position: 66% 47%; }
   .hero::before {
     height: clamp(17.25rem, 68vw, 28rem);
-    background: linear-gradient(180deg, var(--night) 2.1rem, #11110f9c 3.65rem, transparent 37%, transparent 48%, #11110f8c 65%, var(--night) 100%);
+    background: linear-gradient(180deg, #0d0c0be6, #11110f94 var(--nav), transparent 37%, transparent 55%, #11110f99 75%, var(--night) 100%);
   }
   .project-name { font-size: clamp(4.45rem,15vw,5.5rem); text-shadow: 0 2px 12px #0004; }
   .project-title { margin-top: .6rem; font-size: clamp(1.3rem,5.7vw,1.7rem); line-height: 1.2; }
