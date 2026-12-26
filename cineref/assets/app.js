@@ -1,33 +1,33 @@
 "use strict";
 
-// Same-start comparison is deliberately not presented as frame-locked playback.
-// Video bytes, speed, crop, and original audio tracks are never modified.
+// Start a comparison together and stop when the shortest clip ends.
 const media = [...document.querySelectorAll("audio, video")];
 const cards = [...document.querySelectorAll(".generation-card")];
-const status = document.getElementById("media-status");
-const setStatus = text => { if (status) status.textContent = text; };
+const mediaStatus = document.getElementById("media-status");
+const setStatus = text => { mediaStatus.textContent = text; };
 let activeGroup = null;
 let generation = 0;
-const groupText = (card, text) => { const el = card.querySelector(".group-status"); if (el) el.textContent = text; };
+const groupText = (card, text) => {
+  card.querySelector(".group-status").textContent = text;
+};
 const videosIn = card => [...card.querySelectorAll("video")];
 
-function endGroup(message = "Comparison paused.", except = null) {
+function endGroup(message = "", except = null) {
   generation++;
   const group = activeGroup;
   activeGroup = null;
   if (!group) return;
-  group.card.dataset.groupState = "idle";
+  group.card.removeAttribute("aria-busy");
   group.card.querySelector(".compare-play").disabled = false;
   group.videos.forEach(video => {
     if (video !== except) video.pause();
     video.muted = group.savedMutes.get(video);
   });
-  group.card.classList.remove("is-playing");
   groupText(group.card, message);
 }
 
 function pauseAll(except = null) {
-  endGroup("Comparison paused.", except);
+  endGroup("", except);
   media.forEach(player => { if (player !== except) player.pause(); });
 }
 
@@ -63,9 +63,9 @@ async function playTogether(card) {
   const token = ++generation;
   const group = { card, videos, running: false, savedMutes: new Map(videos.map(v => [v, v.muted])) };
   activeGroup = group;
-  card.dataset.groupState = "loading";
+  card.setAttribute("aria-busy", "true");
   card.querySelector(".compare-play").disabled = true;
-  groupText(card, "Loading the three original videos…");
+  groupText(card, "Loading videos…");
   try {
     await Promise.all(videos.map(ready));
     if (token !== generation || activeGroup !== group) return;
@@ -74,16 +74,13 @@ async function playTogether(card) {
     await Promise.all(videos.map(video => video.play()));
     if (token !== generation || activeGroup !== group) return;
     group.running = true;
-    card.dataset.groupState = "playing";
-    card.classList.add("is-playing");
+    card.removeAttribute("aria-busy");
     card.querySelector(".compare-play").disabled = false;
-    const shortest = Math.min(...videos.map(video => video.duration));
-    groupText(card, `Playing all three from 0 s; stopping at the shortest clip (${shortest.toFixed(2)} s). Starts are approximate, not frame-locked.`);
-    setStatus(`Comparing example ${card.dataset.sample}. Only the selected output is audible.`);
+    groupText(card, "");
+    setStatus(`Comparing example ${card.dataset.sample}.`);
   } catch (error) {
     if (activeGroup === group) {
       endGroup("Unable to start all three videos. Try again, or use their individual play controls.");
-      setStatus("Comparison could not start. Original files remain available through the download links.");
     }
   }
 }
@@ -92,21 +89,21 @@ media.forEach(player => {
   const card = player.closest(".generation-card");
   const label = player.getAttribute("aria-label");
   player.addEventListener("play", () => {
+    if (card.hidden) { player.pause(); return; }
     if (!(activeGroup && activeGroup.card === card && player.tagName === "VIDEO")) {
       pauseAll(player);
       setStatus(`Now playing: ${label}.`);
     }
-    card.classList.add("is-playing");
+    groupText(card, "");
   });
   player.addEventListener("pause", () => {
     if (activeGroup && activeGroup.running && activeGroup.card === card && player.tagName === "VIDEO" && player.paused) {
-      endGroup(player.ended ? "Shortest clip finished. Use the individual controls to watch any remaining footage." : "Comparison paused. Play all from start to compare again.");
+      endGroup();
     }
-    if ([...card.querySelectorAll("audio,video")].every(item => item.paused)) card.classList.remove("is-playing");
   });
   player.addEventListener("ended", () => {
     if (activeGroup && activeGroup.card === card && player.tagName === "VIDEO") {
-      endGroup("Shortest clip finished. Use the individual controls to watch any remaining footage.");
+      endGroup();
     }
   });
   // Native unmute within a group also switches the chosen track, preventing overlap.
@@ -117,8 +114,8 @@ media.forEach(player => {
     }
   });
   const onError = () => {
-    if (activeGroup && activeGroup.card === card) endGroup("A video could not be loaded. Try its download link.");
-    setStatus(`${label} could not be loaded. Open the original file using its download link.`);
+    if (activeGroup && activeGroup.card === card && player.tagName === "VIDEO") endGroup();
+    groupText(card, `${label} could not be loaded. Try the download link.`);
   };
   player.addEventListener("error", onError);
   player.querySelector("source").addEventListener("error", onError);
@@ -129,7 +126,7 @@ cards.forEach(card => {
   card.querySelector(".compare-pause").addEventListener("click", () => {
     if (activeGroup && activeGroup.card === card) endGroup();
     card.querySelectorAll("audio,video").forEach(player => player.pause());
-    groupText(card, "Example paused.");
+    setStatus("Paused.");
   });
   card.querySelector(".compare-reset").addEventListener("click", () => {
     if (activeGroup && activeGroup.card === card) endGroup();
@@ -137,14 +134,53 @@ cards.forEach(card => {
       player.pause();
       if (player.readyState >= 1) player.currentTime = 0;
     });
-    groupText(card, "Reset to 0 s.");
+    groupText(card, "");
+    setStatus("Reset to the start.");
   });
   card.querySelector(".sound-select").addEventListener("change", () => {
     if (activeGroup && activeGroup.card === card) applyGroupSound(activeGroup);
   });
 });
 
-// Paper links are intentionally empty placeholders: never navigate anywhere.
-document.querySelectorAll("[data-paper-url], [data-hf-url]").forEach(element => {
-  element.addEventListener("click", event => event.preventDefault());
-});
+// Real fragment links preserve existing bookmarks, back/forward navigation
+// and access to every example when scripting is unavailable.
+const showcase = document.getElementById("showcase");
+const scenes = [...showcase.querySelectorAll(".scenes a")];
+let currentCard;
+
+function selectScene(card) {
+  if (currentCard === card) return;
+  if (currentCard) {
+    pauseAll();
+    groupText(currentCard, "");
+  }
+  currentCard = card;
+  for (const item of cards) item.hidden = item !== card;
+  // Wait to request other scenes' voice samples until their first visit.
+  for (const audio of card.querySelectorAll("audio")) audio.preload = "metadata";
+  for (const link of scenes) {
+    if (link.hash === "#" + card.id) link.setAttribute("aria-current", "true");
+    else link.removeAttribute("aria-current");
+  }
+  setStatus(card.querySelector("h3").textContent);
+}
+
+function restoreScene() {
+  const match = cards.find(card => location.hash === "#" + card.id);
+  if (match) selectScene(match);
+  else if (!currentCard || !location.hash) selectScene(cards[0]);
+}
+
+for (const link of scenes) {
+  link.addEventListener("click", event => {
+    if (event.button || event.ctrlKey || event.shiftKey || event.metaKey || event.altKey) return;
+    const card = cards.find(item => "#" + item.id === link.hash);
+    if (!card) return;
+    event.preventDefault();
+    if (location.hash !== link.hash) history.pushState(null, "", link.hash);
+    selectScene(card);
+  });
+}
+window.addEventListener("hashchange", restoreScene);
+restoreScene();
+showcase.classList.add("enhanced");

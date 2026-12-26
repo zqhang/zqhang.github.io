@@ -40,15 +40,15 @@
         "source_filename": "9.mp4",
         "source_directory_name": "baseline_ic_lora_ingredients",
         "duration_seconds": 15.041667,
-        "width": 768,
-        "height": 448,
+        "width": 1344,
+        "height": 768,
         "fps": "24/1",
         "codec": "h264",
         "audio_codecs": [
           "aac"
         ],
-        "size_bytes": 2436348,
-        "sha256": "0168d27a26ff11165b6866aaa5cbc37c400747af66307a158d271008aae9e364"
+        "size_bytes": 7828698,
+        "sha256": "cc3b2eb5f80e5e071a3876ed6193809677717ffc0eccf52fa47ccf39ef1e5f6e"
       },
       {
         "method": "dreamid-omni",
@@ -58,15 +58,15 @@
         "source_filename": "9.mp4",
         "source_directory_name": "dreamid-omni_v0",
         "duration_seconds": 15.25,
-        "width": 1280,
-        "height": 704,
+        "width": 1344,
+        "height": 768,
         "fps": "24/1",
         "codec": "h264",
         "audio_codecs": [
           "aac"
         ],
-        "size_bytes": 2539119,
-        "sha256": "593f0c09134edf5a8627c24e05af7c8c537af17a244450a12d7d9a7075d31ce2"
+        "size_bytes": 6252287,
+        "sha256": "dfcfbbb4d35007b4e5a0eb2cd2cd9cd188e977868a3500e093336b25137099e0"
       },
       {
         "video": "assets/videos/9.mp4",
@@ -85,23 +85,22 @@
         "label": "CineRef",
         "source_filename": "9.mp4"
       }
-    ],
-    "comparison_note": "Original durations and resolutions differ. Clips are paired by sample ID, not frame-aligned."
+    ]
   },
   {
     "sample": 36,
     "video": "assets/videos/36.mp4",
     "poster": "assets/posters/36.jpg",
     "duration_seconds": 10.041667,
-    "width": 1728,
-    "height": 960,
+    "width": 1344,
+    "height": 768,
     "fps": "24/1",
     "codec": "h264",
     "audio_codecs": [
       "aac"
     ],
-    "size_bytes": 4780805,
-    "sha256": "c44953f49ed49ee86a4455e97d4bef01c468451366d59790030d4a78fb333302",
+    "size_bytes": 5205768,
+    "sha256": "207761632033c9953653af668781bb1eb9eb60b181ae5aeb808b658d42886d24",
     "references": [
       {
         "slot": 0,
@@ -129,15 +128,15 @@
         "source_filename": "36.mp4",
         "source_directory_name": "baseline_ic_lora_ingredients",
         "duration_seconds": 15.041667,
-        "width": 768,
-        "height": 448,
+        "width": 1344,
+        "height": 768,
         "fps": "24/1",
         "codec": "h264",
         "audio_codecs": [
           "aac"
         ],
-        "size_bytes": 2140330,
-        "sha256": "ff686b746153398ad3016f27a68f0940a9056b476a191366319956d5c475a020"
+        "size_bytes": 7025225,
+        "sha256": "5f996ddecf39e530eb755797d93337147f2a0a978c2e8767979a3bf34e606b67"
       },
       {
         "method": "dreamid-omni",
@@ -147,35 +146,34 @@
         "source_filename": "36.mp4",
         "source_directory_name": "dreamid-omni_v0",
         "duration_seconds": 15.25,
-        "width": 1280,
-        "height": 704,
+        "width": 1344,
+        "height": 768,
         "fps": "24/1",
         "codec": "h264",
         "audio_codecs": [
           "aac"
         ],
-        "size_bytes": 2687984,
-        "sha256": "8e622e84c95095e5e86041844a519f06f3e857f71f7386d0ff5545885ee89aad"
+        "size_bytes": 6561188,
+        "sha256": "693244eb1ef1f4fb2319a1640f93d8124a7094c7e56c2c42aced201dcb9bf423"
       },
       {
         "video": "assets/videos/36.mp4",
         "poster": "assets/posters/36.jpg",
         "duration_seconds": 10.041667,
-        "width": 1728,
-        "height": 960,
+        "width": 1344,
+        "height": 768,
         "fps": "24/1",
         "codec": "h264",
         "audio_codecs": [
           "aac"
         ],
-        "size_bytes": 4780805,
-        "sha256": "c44953f49ed49ee86a4455e97d4bef01c468451366d59790030d4a78fb333302",
+        "size_bytes": 5205768,
+        "sha256": "207761632033c9953653af668781bb1eb9eb60b181ae5aeb808b658d42886d24",
         "method": "cineref",
         "label": "CineRef",
         "source_filename": "36.mp4"
       }
-    ],
-    "comparison_note": "Duration mismatch: CineRef is 10.04 s; LTX-Ingredients is 15.04 s; DreamID-Omni is 15.25 s. These supplied clips are not a matched-duration comparison."
+    ]
   },
   {
     "sample": 39,
@@ -218,15 +216,15 @@
         "source_filename": "39.mp4",
         "source_directory_name": "baseline_ic_lora_ingredients",
         "duration_seconds": 15.041667,
-        "width": 768,
-        "height": 448,
+        "width": 1344,
+        "height": 768,
         "fps": "24/1",
         "codec": "h264",
         "audio_codecs": [
           "aac"
         ],
-        "size_bytes": 2382803,
-        "sha256": "45e4835516cdcc360ab26c71de2fef3fce85b7bebe6d6b127c657f74bf9f8611"
+        "size_bytes": 7894756,
+        "sha256": "d9b4ff4f60c97a2146f363a466d2bb9fa033593473e394ff5a6e0ee28fdb405d"
       },
       {
         "method": "dreamid-omni",
@@ -236,15 +234,15 @@
         "source_filename": "39.mp4",
         "source_directory_name": "dreamid-omni_v0",
         "duration_seconds": 15.25,
-        "width": 1280,
-        "height": 704,
+        "width": 1344,
+        "height": 768,
         "fps": "24/1",
         "codec": "h264",
         "audio_codecs": [
           "aac"
         ],
-        "size_bytes": 3815075,
-        "sha256": "c885d80975b0f518d314530e8124b6c838c939c06c3e8ede1b1bf0fef7de1cfe"
+        "size_bytes": 9340440,
+        "sha256": "0728a7907ba15c609178474e55acb908152f31ed67c17e5a06e857ab6ab7564f"
       },
       {
         "video": "assets/videos/39.mp4",
@@ -263,8 +261,7 @@
         "label": "CineRef",
         "source_filename": "39.mp4"
       }
-    ],
-    "comparison_note": "Original durations and resolutions differ. Clips are paired by sample ID, not frame-aligned."
+    ]
   },
   {
     "sample": 40,
@@ -307,15 +304,15 @@
         "source_filename": "40.mp4",
         "source_directory_name": "baseline_ic_lora_ingredients",
         "duration_seconds": 15.041667,
-        "width": 768,
-        "height": 448,
+        "width": 1344,
+        "height": 768,
         "fps": "24/1",
         "codec": "h264",
         "audio_codecs": [
           "aac"
         ],
-        "size_bytes": 1964785,
-        "sha256": "e7ba801c3f2c6dddbcaa18cab4767c8eab7bfed725f4dc606a12e92047b98fc4"
+        "size_bytes": 7113949,
+        "sha256": "821d36877cd4f879634c04a708d32bce6490461ab9d62a8a575973cab4d3690f"
       },
       {
         "method": "dreamid-omni",
@@ -325,15 +322,15 @@
         "source_filename": "40.mp4",
         "source_directory_name": "dreamid-omni_v0",
         "duration_seconds": 15.25,
-        "width": 1280,
-        "height": 704,
+        "width": 1344,
+        "height": 768,
         "fps": "24/1",
         "codec": "h264",
         "audio_codecs": [
           "aac"
         ],
-        "size_bytes": 2489822,
-        "sha256": "2e0e50b3770257a651de6a448ece0b6fcbe1a73863fa83dbbac8bd3c2f25156b"
+        "size_bytes": 6548095,
+        "sha256": "6ff4bc377b94388b89e9b8fb804c72da0bbff2a3c432c94793eaa43e6ffafe5f"
       },
       {
         "video": "assets/videos/40.mp4",
@@ -352,7 +349,6 @@
         "label": "CineRef",
         "source_filename": "40.mp4"
       }
-    ],
-    "comparison_note": "Original durations and resolutions differ. Clips are paired by sample ID, not frame-aligned."
+    ]
   }
 ]
